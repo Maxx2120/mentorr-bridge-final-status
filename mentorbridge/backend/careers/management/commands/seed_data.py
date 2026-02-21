@@ -48,45 +48,84 @@ class Command(BaseCommand):
         ]
 
         for data in careers_data:
-            obj, created = Career.objects.get_or_create(title=data['title'], defaults=data)
+            obj, created = Career.objects.update_or_create(title=data['title'], defaults=data)
             if created:
                 self.stdout.write(f'Created career: {obj.title}')
+            else:
+                self.stdout.write(f'Updated career: {obj.title}')
 
         # Mentors
         mentors_data = [
+            {
+                "name": "Dr. Sharma",
+                "profession": "AI Professor",
+                "experience": "12 years",
+                "skills": "AI, Machine Learning, Deep Learning, Research",
+                "bio": "Specializing in AI research and education.",
+                "profile_image": "https://randomuser.me/api/portraits/men/32.jpg",
+                "rating": 4.9
+            },
             {
                 "name": "Alice Johnson",
                 "profession": "Senior Software Engineer",
                 "experience": "8 years",
                 "skills": "Python, Django, React, AWS",
-                "bio": "Passionate about building scalable web applications and mentoring junior developers."
+                "bio": "Passionate about building scalable web applications and mentoring junior developers.",
+                "profile_image": "https://randomuser.me/api/portraits/women/44.jpg",
+                "rating": 4.8
             },
             {
                 "name": "Bob Smith",
                 "profession": "Lead Data Scientist",
                 "experience": "6 years",
                 "skills": "Machine Learning, NLP, Python, TensorFlow",
-                "bio": "Expert in AI and data analysis. I love helping students understand data."
+                "bio": "Expert in AI and data analysis. I love helping students understand data.",
+                "profile_image": "https://randomuser.me/api/portraits/men/86.jpg",
+                "rating": 4.7
             },
              {
                 "name": "Carol Williams",
                 "profession": "Product Designer",
                 "experience": "5 years",
                 "skills": "UI/UX, Figma, User Research",
-                "bio": "Design is not just what it looks like, it's how it works. Let's chat about design."
+                "bio": "Design is not just what it looks like, it's how it works. Let's chat about design.",
+                "profile_image": "https://randomuser.me/api/portraits/women/65.jpg",
+                "rating": 4.9
             },
              {
                 "name": "David Brown",
                 "profession": "Cybersecurity Analyst",
                 "experience": "7 years",
                 "skills": "Network Security, Penetration Testing",
-                "bio": "Helping you secure your future in cybersecurity."
+                "bio": "Helping you secure your future in cybersecurity.",
+                "profile_image": "https://randomuser.me/api/portraits/men/22.jpg",
+                "rating": 4.6
+            },
+            {
+                "name": "Sarah Davis",
+                "profession": "Digital Marketing Manager",
+                "experience": "9 years",
+                "skills": "SEO, Content Strategy, Social Media",
+                "bio": "Driving growth through digital channels.",
+                "profile_image": "https://randomuser.me/api/portraits/women/28.jpg",
+                "rating": 4.8
+            },
+            {
+                "name": "Michael Wilson",
+                "profession": "Full Stack Developer",
+                "experience": "4 years",
+                "skills": "JavaScript, Node.js, React, MongoDB",
+                "bio": "Building modern web applications from scratch.",
+                "profile_image": "https://randomuser.me/api/portraits/men/54.jpg",
+                "rating": 4.5
             }
         ]
 
         for data in mentors_data:
-            obj, created = Mentor.objects.get_or_create(name=data['name'], defaults=data)
+            obj, created = Mentor.objects.update_or_create(name=data['name'], defaults=data)
             if created:
                 self.stdout.write(f'Created mentor: {obj.name}')
+            else:
+                 self.stdout.write(f'Updated mentor: {obj.name}')
 
         self.stdout.write(self.style.SUCCESS('Successfully seeded data.'))

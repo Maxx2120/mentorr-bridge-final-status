@@ -24,18 +24,25 @@ function App() {
         <AuthProvider>
             <Router>
                 <Routes>
+                    {/* Routes using the standard Layout */}
                     <Route element={<Layout />}>
                         <Route path="/" element={<LandingPage />} />
                         <Route path="/login" element={<Login />} />
                         <Route path="/register" element={<Register />} />
 
                         <Route element={<PrivateRoute />}>
-                            <Route path="/dashboard" element={<Dashboard />} />
+                            {/* Dashboard is moved out to have its own layout */}
+                            {/* <Route path="/dashboard" element={<Dashboard />} /> */}
                             <Route path="/suggestions" element={<CareerSuggestions />} />
                             <Route path="/mentors" element={<Mentors />} />
                             <Route path="/mentors/:id" element={<MentorDetail />} />
                             <Route path="/profile" element={<Profile />} />
                         </Route>
+                    </Route>
+
+                    {/* Dashboard Route - Standalone (Custom Navbar) */}
+                    <Route element={<PrivateRoute />}>
+                        <Route path="/dashboard" element={<Dashboard />} />
                     </Route>
                 </Routes>
             </Router>
