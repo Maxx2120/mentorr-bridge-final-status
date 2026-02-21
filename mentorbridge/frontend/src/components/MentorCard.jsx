@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaStar } from 'react-icons/fa';
 
@@ -8,30 +8,73 @@ const cardVariants = {
 };
 
 const MentorCard = ({ mentor }) => {
+    const videoRef = useRef(null);
+    const [isHovered, setIsHovered] = useState(false);
+
+    const handleMouseEnter = () => {
+        setIsHovered(true);
+        if (videoRef.current) {
+            videoRef.current.play().catch(error => {
+                // Autoplay might be blocked, handle silently
+            });
+        }
+    };
+
+    const handleMouseLeave = () => {
+        setIsHovered(false);
+        if (videoRef.current) {
+            videoRef.current.pause();
+            videoRef.current.currentTime = 0;
+        }
+    };
+
     return (
         <motion.div
             variants={cardVariants}
-            whileHover={{ y: -10, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)" }}
+            whileHover={{ y: -10 }}
             transition={{ duration: 0.3 }}
-            className="bg-white rounded-xl overflow-hidden border border-gray-100 shadow-sm min-w-[200px] w-64 flex-shrink-0 cursor-pointer h-full flex flex-col"
+            className="relative overflow-hidden rounded-xl shadow-lg min-w-[280px] w-72 h-[500px] flex-shrink-0 cursor-pointer group bg-gray-900 mx-2"
+            onMouseEnter={handleMouseEnter}
+            onMouseLeave={handleMouseLeave}
         >
-            <div className="h-40 w-full relative bg-gray-50">
+            {/* Background Image Layer */}
+            <div className={`absolute inset-0 transition-opacity duration-500 ${isHovered && mentor.video_preview ? 'opacity-0' : 'opacity-100'}`}>
                 <img
                     src={mentor.profile_image || "https://via.placeholder.com/150"}
                     alt={mentor.name}
                     className="w-full h-full object-cover"
                 />
             </div>
-            <div className="p-4 flex-grow flex flex-col justify-between">
-                <div>
-                    <h3 className="text-lg font-semibold text-gray-900 truncate">{mentor.name}</h3>
-                    <p className="text-sm text-gray-500 truncate">{mentor.profession}</p>
+
+            {/* Video Layer */}
+            {mentor.video_preview && (
+                <div className={`absolute inset-0 transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
+                    <video
+                        ref={videoRef}
+                        src={mentor.video_preview}
+                        className="w-full h-full object-cover"
+                        muted
+                        loop
+                        playsInline
+                    />
                 </div>
-                <div className="flex items-center mt-3 text-sm text-gray-600">
-                    <FaStar className="text-yellow-400 mr-1" />
-                    <span className="font-bold text-gray-900 mr-1">{mentor.rating}</span>
-                    <span className="mx-1 text-gray-300">•</span>
-                    <span className="text-gray-500">{mentor.experience}</span>
+            )}
+
+            {/* Gradient Overlay Layer - Always visible for text readability */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none z-10" />
+
+            {/* Details Layer (Bottom) - Different layer as requested */}
+            <div className="absolute bottom-0 left-0 w-full p-6 text-white z-20 transform transition-transform duration-300 group-hover:translate-y-[-5px]">
+                <h3 className="text-2xl font-bold truncate mb-1 drop-shadow-md">{mentor.name}</h3>
+                <p className="text-base text-gray-200 truncate font-medium mb-3 drop-shadow-sm opacity-90">{mentor.profession}</p>
+
+                <div className="flex items-center text-sm">
+                    <div className="flex items-center bg-white/20 backdrop-blur-sm px-2 py-1 rounded-md">
+                        <FaStar className="text-yellow-400 mr-1" />
+                        <span className="font-bold text-white">{mentor.rating}</span>
+                    </div>
+                    <span className="mx-2 text-gray-400">•</span>
+                    <span className="text-gray-200 font-light">{mentor.experience}</span>
                 </div>
             </div>
         </motion.div>

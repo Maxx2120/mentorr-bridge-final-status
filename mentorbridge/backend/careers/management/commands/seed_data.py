@@ -63,7 +63,8 @@ class Command(BaseCommand):
                 "skills": "AI, Machine Learning, Deep Learning, Research",
                 "bio": "Specializing in AI research and education.",
                 "profile_image": "https://randomuser.me/api/portraits/men/32.jpg",
-                "rating": 4.9
+                "rating": 4.9,
+                "video_preview": "https://cdn.pixabay.com/video/2016/11/03/6190-190082725_tiny.mp4"
             },
             {
                 "name": "Alice Johnson",
@@ -72,7 +73,8 @@ class Command(BaseCommand):
                 "skills": "Python, Django, React, AWS",
                 "bio": "Passionate about building scalable web applications and mentoring junior developers.",
                 "profile_image": "https://randomuser.me/api/portraits/women/44.jpg",
-                "rating": 4.8
+                "rating": 4.8,
+                "video_preview": "https://cdn.pixabay.com/video/2019/08/04/25732-353634065_tiny.mp4"
             },
             {
                 "name": "Bob Smith",
@@ -81,7 +83,8 @@ class Command(BaseCommand):
                 "skills": "Machine Learning, NLP, Python, TensorFlow",
                 "bio": "Expert in AI and data analysis. I love helping students understand data.",
                 "profile_image": "https://randomuser.me/api/portraits/men/86.jpg",
-                "rating": 4.7
+                "rating": 4.7,
+                "video_preview": "https://cdn.pixabay.com/video/2019/04/23/23011-332483109_tiny.mp4"
             },
              {
                 "name": "Carol Williams",
@@ -90,7 +93,8 @@ class Command(BaseCommand):
                 "skills": "UI/UX, Figma, User Research",
                 "bio": "Design is not just what it looks like, it's how it works. Let's chat about design.",
                 "profile_image": "https://randomuser.me/api/portraits/women/65.jpg",
-                "rating": 4.9
+                "rating": 4.9,
+                "video_preview": "https://cdn.pixabay.com/video/2020/05/25/40149-424930064_tiny.mp4"
             },
              {
                 "name": "David Brown",
@@ -99,7 +103,8 @@ class Command(BaseCommand):
                 "skills": "Network Security, Penetration Testing",
                 "bio": "Helping you secure your future in cybersecurity.",
                 "profile_image": "https://randomuser.me/api/portraits/men/22.jpg",
-                "rating": 4.6
+                "rating": 4.6,
+                "video_preview": "https://cdn.pixabay.com/video/2020/01/22/31473-386827018_tiny.mp4"
             },
             {
                 "name": "Sarah Davis",
@@ -108,7 +113,8 @@ class Command(BaseCommand):
                 "skills": "SEO, Content Strategy, Social Media",
                 "bio": "Driving growth through digital channels.",
                 "profile_image": "https://randomuser.me/api/portraits/women/28.jpg",
-                "rating": 4.8
+                "rating": 4.8,
+                "video_preview": "https://cdn.pixabay.com/video/2019/07/04/24996-347514131_tiny.mp4"
             },
             {
                 "name": "Michael Wilson",
@@ -117,7 +123,8 @@ class Command(BaseCommand):
                 "skills": "JavaScript, Node.js, React, MongoDB",
                 "bio": "Building modern web applications from scratch.",
                 "profile_image": "https://randomuser.me/api/portraits/men/54.jpg",
-                "rating": 4.5
+                "rating": 4.5,
+                "video_preview": "https://cdn.pixabay.com/video/2016/06/02/3382-169222588_tiny.mp4"
             }
         ]
 
