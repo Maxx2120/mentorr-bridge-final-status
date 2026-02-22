@@ -68,7 +68,7 @@ const CareerSuggestions = () => {
 
                             <div className="mb-4">
                                 <h4 className="font-semibold text-gray-800">Salary Range:</h4>
-                                <p className="text-sm text-green-600 font-bold">{career.estimated_salary_range}</p>
+                                <p className="text-sm text-blue-600 font-bold">{career.estimated_salary_range}</p>
                             </div>
 
                             <div className="mt-auto pt-4 border-t border-gray-100">

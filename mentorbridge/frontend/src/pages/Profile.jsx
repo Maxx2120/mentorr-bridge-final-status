@@ -57,8 +57,8 @@ const Profile = () => {
         <div className="max-w-2xl mx-auto bg-white p-8 rounded-lg shadow-md mt-10">
             <h1 className="text-3xl font-bold mb-6 text-gray-800">My Profile</h1>
 
-            {message && <div className="bg-green-100 text-green-700 p-3 rounded mb-4">{message}</div>}
-            {error && <div className="bg-red-100 text-red-700 p-3 rounded mb-4">{error}</div>}
+            {message && <div className="bg-blue-50 text-blue-700 p-3 rounded-lg mb-4 text-sm font-medium border border-blue-100">{message}</div>}
+            {error && <div className="bg-red-50 text-red-700 p-3 rounded-lg mb-4 text-sm font-medium border border-red-100">{error}</div>}
 
             <div className="mb-6 flex items-center">
                 <div className="w-20 h-20 rounded-full bg-blue-600 text-white flex items-center justify-center text-3xl font-bold mr-6">
